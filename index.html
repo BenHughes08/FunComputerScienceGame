@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Alley Brawl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Oxanium:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section id="setup-screen" class="panel setup-screen">
+        <h1>Neon Alley Brawl</h1>
+        <p class="subtitle">Build your matchup: choose mode, fighters, and arena.</p>
+
+        <div class="mode-picker">
+          <button type="button" id="mode-bot" class="mode-btn active">Player vs Bot</button>
+          <button type="button" id="mode-pvp" class="mode-btn">Player vs Player</button>
+        </div>
+
+        <section class="picker-wrap">
+          <div class="picker-title-row">
+            <h2>Player 1 Character</h2>
+            <p id="p1-picked">-</p>
+          </div>
+          <div id="character-grid-p1" class="card-grid"></div>
+        </section>
+
+        <section class="picker-wrap">
+          <div class="picker-title-row">
+            <h2 id="p2-title">Bot Character</h2>
+            <p id="p2-picked">-</p>
+          </div>
+          <div id="character-grid-p2" class="card-grid"></div>
+        </section>
+
+        <section class="picker-wrap">
+          <div class="picker-title-row">
+            <h2>Arena</h2>
+            <p id="arena-picked">-</p>
+          </div>
+          <div id="arena-grid" class="card-grid arena-grid"></div>
+        </section>
+
+        <section class="picker-wrap progression-wrap" aria-label="Progression and chests">
+          <div class="picker-title-row">
+            <h2>Vault</h2>
+            <p id="money-display">$0</p>
+          </div>
+
+          <div class="progression-row">
+            <button id="open-chest" class="chest-btn" type="button">
+              <span class="chest-btn-logo" aria-hidden="true">🧰</span>
+              <span class="chest-btn-text">Open Neon Chest</span>
+              <span class="chest-btn-cost">$300</span>
+            </button>
+
+            <div class="code-box">
+              <label for="redeem-code-input">Redeem Code</label>
+              <div class="code-actions">
+                <input id="redeem-code-input" type="text" maxlength="32" placeholder="Enter code" autocomplete="off" />
+                <button id="redeem-code-btn" type="button" class="secondary-action">Redeem</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="progression-message" class="progression-message">Win rounds to earn money and unlock fighters.</p>
+        </section>
+
+        <div class="setup-actions">
+          <button id="start-match" class="primary-action" type="button">Start Match</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="panel hidden">
+        <header class="hud">
+          <section class="fighter-card left">
+            <h2 id="p1-name" class="name">Player 1</h2>
+            <div class="health-track">
+              <div id="player-health" class="health-fill"></div>
+            </div>
+          </section>
+
+          <div class="timer-wrap">
+            <span id="round-timer">70</span>
+            <p id="message">Fight!</p>
+          </div>
+
+          <section class="fighter-card right">
+            <h2 id="p2-name" class="name">Opponent</h2>
+            <div class="health-track">
+              <div id="enemy-health" class="health-fill enemy"></div>
+            </div>
+          </section>
+        </header>
+
+        <section id="arena" class="arena arena-neon" aria-label="2D fighting arena">
+          <div class="bg-layer back"></div>
+          <div class="bg-layer mid"></div>
+          <div class="bg-layer sketch"></div>
+          <div class="bg-layer front"></div>
+          <div id="platform-layer" class="platform-layer" aria-hidden="true"></div>
+
+          <div id="player" class="fighter player" aria-label="Player fighter">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="arm arm-front"></div>
+            <div class="arm arm-back"></div>
+            <div class="leg leg-front"></div>
+            <div class="leg leg-back"></div>
+          </div>
+
+          <div id="enemy" class="fighter enemy" aria-label="Enemy fighter">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="arm arm-front"></div>
+            <div class="arm arm-back"></div>
+            <div class="leg leg-front"></div>
+            <div class="leg leg-back"></div>
+          </div>
+        </section>
+
+        <aside class="controls-panel">
+          <h3>Controls</h3>
+          <p>P1: <kbd>A</kbd> <kbd>D</kbd> move, <kbd>W</kbd> jump, <kbd>J</kbd>/<kbd>K</kbd> attack, <kbd>L</kbd> block</p>
+          <p id="p2-controls">P2: <kbd>Arrow</kbd> move/jump, <kbd>N</kbd>/<kbd>M</kbd> attack, <kbd>,</kbd> block</p>
+          <button id="restart" type="button">Restart Match</button>
+          <button id="back-to-setup" type="button" class="secondary-action">Back To Setup</button>
+        </aside>
+
+        <section class="mobile-controls" aria-label="Touch controls">
+          <div class="touch-group">
+            <button data-key="KeyA" class="touch-btn">Left</button>
+            <button data-key="KeyD" class="touch-btn">Right</button>
+            <button data-key="KeyW" class="touch-btn">Jump</button>
+          </div>
+          <div class="touch-group">
+            <button data-key="KeyJ" class="touch-btn attack">Attack</button>
+            <button data-key="KeyL" class="touch-btn">Block</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="chest-modal" class="chest-modal hidden" aria-hidden="true">
+      <div class="chest-dialog" role="dialog" aria-modal="true" aria-labelledby="chest-title">
+        <h3 id="chest-title">Neon Chest</h3>
+
+        <div id="chest-logo" class="chest-logo" aria-hidden="true">
+          <div class="lid"></div>
+          <div class="base"></div>
+          <div class="shine"></div>
+        </div>
+
+        <div class="rarity-wheel-wrap">
+          <div class="rarity-pointer"></div>
+          <div id="chest-wheel-track" class="rarity-wheel-track"></div>
+        </div>
+
+        <p id="chest-result" class="chest-result">Press spin to reveal your rarity.</p>
+
+        <div class="chest-actions">
+          <button id="chest-spin" type="button" class="primary-action">Spin Chest</button>
+          <button id="chest-close" type="button" class="secondary-action">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
